@@ -1,0 +1,32 @@
+name: Verify portfolio security updates
+on:
+  push:
+    branches: [fix/portfolio-december-security-updates]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - repository: jrefusta/joan-portfolio
+            revision: fb5aac0c79550bd79bc719bfdcc25f71782716f0
+          - repository: jrefusta/joan-os
+            revision: 147e87f4065d69a42d6a627630eb9658b0cce2f8
+          - repository: jrefusta/joan-art-gallery
+            revision: eb274fb01f532e004f939d7bb133e06f4e9dc28f
+          - repository: jrefusta/joan-arcade-machine
+            revision: c4d1789738f7a56a876144e2779cb8d910263b6f
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ matrix.repository }}
+          ref: ${{ matrix.revision }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
