@@ -12,20 +12,20 @@ jobs:
       matrix:
         include:
           - repository: jrefusta/joan-portfolio
-            revision: fb5aac0c79550bd79bc719bfdcc25f71782716f0
+            revision: a933a3a1daa5309ea3eeff54bd0acd8cb6282839
           - repository: jrefusta/joan-os
-            revision: 147e87f4065d69a42d6a627630eb9658b0cce2f8
+            revision: c3a711704a28c6536a552628b21d7b12d1afa271
           - repository: jrefusta/joan-art-gallery
-            revision: eb274fb01f532e004f939d7bb133e06f4e9dc28f
+            revision: 3ee97d12d2c518924a110c75026aa93d76359090
           - repository: jrefusta/joan-arcade-machine
-            revision: c4d1789738f7a56a876144e2779cb8d910263b6f
+            revision: 3e940cf75158c25120ba6ced190cec53b3f5aab0
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           repository: ${{ matrix.repository }}
           ref: ${{ matrix.revision }}
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: '22'
       - run: npm ci --no-audit --no-fund
